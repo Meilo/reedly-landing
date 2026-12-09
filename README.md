@@ -45,8 +45,9 @@ vers `/en` (`vercel.json`), et les slashes finaux sont supprimés.
 
 Plus `/docs/*` (Starlight, anglais uniquement) et les endpoints API.
 
-Il n'y a ni blog, ni page tarifs dédiée, ni pages comparatives : les tarifs
-vivent dans la section `#pricing` de l'accueil. `vercel.json` conserve les 301
+Il n'y a ni blog, ni page tarifs dédiée, ni pages comparatives : les formules
+vivent dans la section `#pricing` de l'accueil, sans prix affiché, le tarif
+étant devisé par entreprise. `vercel.json` conserve les 301
 depuis toutes les anciennes URLs.
 
 ## Structure
@@ -71,7 +72,7 @@ src/
 │   └── api/             # availability · book (server-rendered)
 └── styles/global.css    # Tout le design system
 public/
-├── main.js              # Scroll reveal, nav, langue, FAQ, tarifs
+├── main.js              # Scroll reveal, nav, langue, FAQ
 ├── images/ · app/ · integration/ · fonts/
 ├── robots.txt · llms.txt
 ```

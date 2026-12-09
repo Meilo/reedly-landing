@@ -19,7 +19,7 @@ const fr: Dict = {
 
   'footer.col.product': 'Produit',
   'footer.book_demo': 'Réserver une démo',
-  'footer.pricing': 'Tarifs',
+  'footer.pricing': 'Formules',
   'footer.terms': 'CGU',
   'cta.store_sub': 'Disponible sur',
 
@@ -155,19 +155,13 @@ const fr: Dict = {
     'Une invitation Google Agenda avec le lien Meet vient de partir sur votre email.',
   'bookdemo.cal.meet': 'Ouvrir le lien Google Meet',
 
-  'pricing.title': 'Un prix par commercial.<br /><em>Zéro surprise.</em>',
+  'pricing.title': 'Deux formules.<br /><em>Selon votre équipe.</em>',
   'pricing.lead':
-    "Facturé à votre organisation, à la taille réelle de l'équipe qui couvre votre terrain.",
-  'pricing.billing.monthly': 'Mensuel',
-  'pricing.billing.annual': 'Annuel (-14%)',
-  'pricing.billing.aria': 'Facturation',
-  'pricing.currency.aria': 'Devise',
-  'pricing.currency.eur': 'EUR',
-  'pricing.currency.usd': 'USD',
+    "Le tarif dépend de la taille de votre équipe et de votre organisation. Demandez-nous un devis, on vous répond avec un prix adapté à votre terrain.",
   'pricing.team.badge': 'Le plus populaire',
   'pricing.team.plan': 'Team',
   'pricing.team.subtitle': 'À partir de 3 commerciaux',
-  'pricing.team.per': '/ commercial / mois',
+  'pricing.team.price': 'Sur devis',
   'pricing.team.feat1': 'Application iOS et Android',
   'pricing.team.feat2': 'Comptes rendus IA illimités',
   'pricing.team.feat3': 'Synthèses stratégiques périodiques',
@@ -250,7 +244,7 @@ const fr: Dict = {
   '404.next': 'Où aller ensuite',
   '404.link.transcription': 'Le rendez-vous transcrit, le compte rendu structuré en 11 sections.',
   '404.link.hub': "Les comptes rendus de toute l'équipe, au même endroit.",
-  '404.link.pricing': '49 € par commercial et par mois, dès 3 commerciaux.',
+  '404.link.pricing': 'Deux formules, dès 3 commerciaux, tarif sur devis.',
   '404.link.faq': "Les réponses aux questions qu'on nous pose le plus.",
 
   'lang.fr': 'French',
@@ -264,7 +258,7 @@ const en: Dict = {
 
   'footer.col.product': 'Product',
   'footer.book_demo': 'Book a demo',
-  'footer.pricing': 'Pricing',
+  'footer.pricing': 'Plans',
   'footer.terms': 'Terms',
   'cta.store_sub': 'Available on',
 
@@ -399,19 +393,13 @@ const en: Dict = {
     'A Google Calendar invite with the Meet link is on its way to your email.',
   'bookdemo.cal.meet': 'Open the Google Meet link',
 
-  'pricing.title': 'One price per rep.<br /><em>Zero surprises.</em>',
+  'pricing.title': 'Two plans.<br /><em>Built around your team.</em>',
   'pricing.lead':
-    'Billed to your organization, at the real size of the team that covers your territory.',
-  'pricing.billing.monthly': 'Monthly',
-  'pricing.billing.annual': 'Yearly (-14%)',
-  'pricing.billing.aria': 'Billing',
-  'pricing.currency.aria': 'Currency',
-  'pricing.currency.eur': 'EUR',
-  'pricing.currency.usd': 'USD',
+    'Pricing depends on your team size and how you work. Ask us for a quote and we will price it for your territory.',
   'pricing.team.badge': 'Most popular',
   'pricing.team.plan': 'Team',
   'pricing.team.subtitle': 'From 3 reps',
-  'pricing.team.per': '/ rep / month',
+  'pricing.team.price': 'Custom quote',
   'pricing.team.feat1': 'iOS & Android app',
   'pricing.team.feat2': 'Unlimited AI reports',
   'pricing.team.feat3': 'Periodic strategic syntheses',
@@ -494,7 +482,7 @@ const en: Dict = {
   '404.next': 'Where to next',
   '404.link.transcription': 'The meeting transcribed, the report structured in 11 sections.',
   '404.link.hub': "The whole team's reports, in one place.",
-  '404.link.pricing': '$49 per rep per month, from 3 reps.',
+  '404.link.pricing': 'Two plans, from 3 reps, pricing on quote.',
   '404.link.faq': 'Answers to the questions we hear most.',
 
   'lang.fr': 'French',

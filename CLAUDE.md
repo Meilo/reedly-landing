@@ -108,7 +108,7 @@ The only exceptions live in `src/components/icons/` (country flags), `Footer.ast
 
 ### Interactivity
 
-`public/main.js` (loaded with `<script src="/main.js" is:inline>`) owns the global behaviours: analytics helpers + `window.reedlyTrackEvent`, scroll reveal (`.reveal` → `.is-visible`), the nav's compact pill and its light-ink flip over `[data-nav-dark]` sections, the language dropdown, the FAQ accordion, and the pricing billing toggle. It also mirrors the scroll threshold onto `<html class="is-scrolled">`, which is what reveals the product pages' sticky CTA.
+`public/main.js` (loaded with `<script src="/main.js" is:inline>`) owns the global behaviours: analytics helpers + `window.reedlyTrackEvent`, scroll reveal (`.reveal` → `.is-visible`), the nav's compact pill and its light-ink flip over `[data-nav-dark]` sections, the language dropdown, the FAQ accordion. It also mirrors the scroll threshold onto `<html class="is-scrolled">`, which is what reveals the product pages' sticky CTA.
 
 Three behaviours are component-scoped inline scripts instead, because they are local to one block: the booking flow in `BookDemo.astro`, the use-case accordion in `FeatureUseCases.astro`, and the role tabs in `FeatureRoles.astro`.
 
@@ -133,7 +133,7 @@ The inline script reads its UI strings from a `<script type="application/json" i
 - **Bilingual symmetry is mandatory.** Any new page, redirect or feature needs both `fr` and `en` versions.
 - **SEO**: every page sets `title` ≤ 60 chars including "Reedly", `description` ≤ 155 chars, canonical URL, hreflang.
 - **Structured data** lives in `src/lib/schema.ts`, never inline in a page. `Layout.astro` emits one `@graph` per indexable page: `Organization` + `WebSite` + `WebPage` everywhere, `SoftwareApplication` where the product is the subject (home and feature pages), `BreadcrumbList` when a page passes the `breadcrumb` prop. Every node carries a stable `@id` (`/#organization`, `/#website`, `/#software`, `<canonical>#webpage`) so the nodes cross-reference instead of being re-declared anonymously. The `noindex` pages (the 404) emit none.
-  - Prices ride on `SoftwareApplication` **only on the home**, the one page that shows them, in the page's default currency (EUR on `/fr`, USD on `/en`, at parity). Enterprise is on quote, so it is not an `Offer`.
+  - Prices are quoted per company and never shown on the site, so `SoftwareApplication` carries no `Offer`. The home adds the plan feature list only.
   - `FAQPage` stays with the component that renders the FAQ (`Faq.astro`, or the feature page), so a page never carries two. Build it with `faqPage()`, which links it back to the page's `WebPage`.
 - **Comments**: existing code has minimal comments — don't add commentary unless non-obvious.
 - **Don't fabricate product claims.** Verify against existing copy (`src/lib/i18n.ts`, `src/content/features/`) before writing marketing text.
@@ -159,8 +159,7 @@ The inline script reads its UI strings from a `<script type="application/json" i
 - **Sector-agnostic.** Reedly is for any field sales team visiting a portfolio of accounts: tourism, industry & construction, retail, services, health. That list is the demo form's sector picker and the FAQ's answer, and it is the canonical scope. B2B tourism is where the first customers are, not a positioning — tourism examples in the copy (the Horizon Voyage report, the "Commerciale TO" testimonials) are illustrations, not a market boundary. Audiences: field sales reps covering a portfolio of accounts, and the sales directors who run that network.
 - **Client memory across visits**: each report starts from the account's history rather than a blank page, and briefs the next visit. This is the lead differentiator, ahead of the "built for the field, not for video calls" framing.
 - Also shipped: **Max**, the conversational assistant in the Hub (`hub.reedly.ai/max`); **CRM connectors** (HubSpot, Salesforce, Slack); **periodic and territorial syntheses** for managers.
-- Pricing: Team at 49 €/rep/month (42 € billed annually), from 3 reps. Enterprise on quote, 16+ reps. There is no free plan, only a trial.
-- The dollar price is at **parity** with the euro one: $49 / $42, not an FX conversion. The pricing section carries a EUR/USD toggle beside the monthly/annual one (`data-price-eur` / `data-price-usd` on `.js-price`); euro is the default on `/fr`, dollar on `/en`.
+- Pricing is quoted per company and is not displayed on the site. The plans section shows Team (from 3 reps) and Enterprise (16+ reps) features, both "on quote", with contact CTAs to the demo page. There is no free plan, only a trial.
 
 ## Environment
 
@@ -177,7 +176,7 @@ Deployed to Vercel. `astro.config.mjs` uses `output: 'static'` + `@astrojs/verce
 ## Gotchas
 
 - The README describes the current site. CLAUDE.md stays the deeper reference; where they disagree, the code wins. On product truth — who Reedly is for, what is shipped, what may be claimed — PRODUCT.md wins over both.
-- `docs/positioning/2026-07-07-positionnement-concurrence.md` is research, not strategy, and it is stale: it states 29 €/user/month against the live 49 €, a Pro/Business/Enterprise structure that no longer exists, and the removed "audio deleted after the report" framing. Don't take copy from it.
+- `docs/positioning/2026-07-07-positionnement-concurrence.md` is research, not strategy, and it is stale: it states 29 €/user/month against the former live 49 € (prices are no longer displayed), a Pro/Business/Enterprise structure that no longer exists, and the removed "audio deleted after the report" framing. Don't take copy from it.
 - `vercel.json` legacy redirect `/solutions/:slug` → `/features/:slug` — the product pages live at `/features/...`, not `/solutions/...`.
 - `Layout.astro` defaults to **French** title/description if none provided — always pass `lang` and explicit `title`/`description` for English pages.
 - `hero.cta_label` / `hero.cta_url` still exist in the feature YAMLs but are no longer rendered; the hero CTAs point at the `/{lang}/demo` page.

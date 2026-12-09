@@ -5,12 +5,12 @@
 ## Pages
 
 ### French
-- [Accueil](https://www.reedly.ai/fr): Positioning, product demo, Manager Hub, compliance, pricing, testimonials, demo booking, FAQ
+- [Accueil](https://www.reedly.ai/fr): Positioning, product demo, Manager Hub, compliance, plans, testimonials, demo booking, FAQ
 - [Transcription IA](https://www.reedly.ai/fr/features/transcription-ia): Real-time AI transcription of sales meetings
 - [Hub Manager](https://www.reedly.ai/fr/features/hub-manager): Manager dashboard centralizing the whole field
 
 ### English
-- [Home](https://www.reedly.ai/en): Positioning, product demo, Manager Hub, compliance, pricing, testimonials, demo booking, FAQ
+- [Home](https://www.reedly.ai/en): Positioning, product demo, Manager Hub, compliance, plans, testimonials, demo booking, FAQ
 - [AI Transcription](https://www.reedly.ai/en/features/ai-transcription): Real-time AI transcription of sales meetings
 - [Manager Hub](https://www.reedly.ai/en/features/manager-hub): Manager dashboard centralizing the whole field
 
@@ -36,7 +36,7 @@
 - CRM connectors (HubSpot, Salesforce), Slack, WhatsApp, email, PDF export
 
 ## Pricing
-- Team: 49 EUR or 49 USD per rep per month (42 billed annually), from 3 reps, Manager Hub included, unlimited AI reports, priority support
+- Team: pricing on quote, from 3 reps, Manager Hub included, unlimited AI reports, priority support
 - Enterprise: custom pricing (16+ reps), custom industry vocabulary, multi-team / multi-territory, dedicated account manager, on-site training and onboarding
 
 ## Audience

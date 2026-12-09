@@ -1868,43 +1868,6 @@ h3 {
   justify-content: space-between;
 }
 
-/* The currency and billing controls sit side by side, and wrap together when
-   the head column gets too narrow. */
-.pricing__toggles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.billing-toggle {
-  display: flex;
-  padding: 4px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-}
-
-.billing-toggle button {
-  padding: 10px 20px;
-  border: 0;
-  border-radius: 7px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  background: transparent;
-  color: var(--faint);
-  transition:
-    background 0.18s,
-    box-shadow 0.18s,
-    color 0.18s;
-}
-
-.billing-toggle button.is-active {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.4);
-}
-
 .pricing__cards {
   margin-top: clamp(36px, 4vw, 56px);
   display: flex;
@@ -1967,46 +1930,6 @@ h3 {
   color: var(--faint);
 }
 
-.plan__price {
-  margin: 22px 0 0;
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.plan__amount {
-  font-family: var(--display);
-  font-size: clamp(3rem, 5vw, 4.4rem);
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-}
-
-/* Amount and symbol are one unit: the symbol leads with no gap in dollars and
-   trails after a space in euros, so the pair can't be spaced by .plan__price. */
-.plan__figure {
-  display: flex;
-  align-items: flex-end;
-}
-
-.plan__currency {
-  font-size: 1.4rem;
-  line-height: 1.6;
-}
-
-.plan__currency--pre {
-  margin-right: 2px;
-}
-
-.plan__currency--post {
-  margin-left: 10px;
-}
-
-.plan__per {
-  font-size: 0.82rem;
-  color: var(--faint);
-  padding-bottom: 8px;
-}
-
 .plan__quote {
   margin: 22px 0 0;
   font-family: var(--display);
@@ -2014,7 +1937,7 @@ h3 {
   font-size: clamp(3rem, 5vw, 3.9rem);
   line-height: 1.04;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--ink);
 }
 
 .plan__divider {
@@ -3838,14 +3761,7 @@ a.legal-stack__row:hover {
     max-width: none;
   }
 
-  /* Same for the pricing head: the heading block and the toggles stack and
-     centre instead of sitting at opposite ends. Once the two controls wrap onto
-     their own lines the group spans the row, so it has to centre them itself. */
   .center-mobile.pricing__head {
-    justify-content: center;
-  }
-
-  .center-mobile .pricing__toggles {
     justify-content: center;
   }
 
