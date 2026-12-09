@@ -54,7 +54,7 @@ not "we are the only ones who record in person" (several competitors do).
 
 `docs/positioning/2026-07-07-positionnement-concurrence.md` is useful research but
 is **not binding and is partly stale** (it states 29 EUR/user/month against the
-live 49 EUR, and a Pro/Business/Enterprise plan structure that no longer matches).
+former live 49 EUR, prices are no longer displayed, and a Pro/Business/Enterprise plan structure that no longer matches).
 Treat it as evidence, not as the current strategy.
 
 ## Operating Context
@@ -99,9 +99,9 @@ still contains the old framing ("Audio supprimé après rapport"); it is wrong.
 DPA on request, subprocessor list published, encryption at rest and in transit,
 deletion on request within 30 days, participant consent built into the flow.
 
-**Pricing:** Team at 49 EUR per rep per month (42 EUR billed annually), from 3
-reps. Enterprise on quote, 16+ reps. There is no free plan, only a trial. The
-dollar price is at parity, 49 USD / 42 USD, not an FX conversion.
+**Pricing:** quoted per company, based on team size and organisation, and not
+displayed on the site. Team from 3 reps, Enterprise 16+ reps, both on quote
+with a contact CTA. There is no free plan, only a trial.
 
 **Bilingual, mandatory:** every public surface exists in both French and English.
 Neither language is a translation afterthought.

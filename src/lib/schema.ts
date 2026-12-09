@@ -87,10 +87,11 @@ export function website(lang: Lang): Node {
 }
 
 /**
- * The product. `withOffers` stays false everywhere the prices are not on the
- * page: the structured data must not claim a price the visitor cannot see.
+ * The product. `withFeatures` adds the plan feature list on the home, the
+ * page that shows the plans. Prices are quoted per company and never appear
+ * in structured data.
  */
-export function softwareApplication(lang: Lang, withOffers = false): Node {
+export function softwareApplication(lang: Lang, withFeatures = false): Node {
   const node: Node = {
     '@type': 'SoftwareApplication',
     '@id': APP_ID,
@@ -109,15 +110,7 @@ export function softwareApplication(lang: Lang, withOffers = false): Node {
     softwareHelp: { '@type': 'CreativeWork', url: `${SITE}/docs` },
   };
 
-  if (!withOffers) return node;
-
-  const currency = lang === 'fr' ? 'EUR' : 'USD';
-  const home = `${SITE}/${lang}#pricing`;
-  const seats = {
-    '@type': 'QuantitativeValue',
-    minValue: 3,
-    unitText: lang === 'fr' ? 'commerciaux' : 'reps',
-  };
+  if (!withFeatures) return node;
 
   node.featureList =
     lang === 'fr'
@@ -140,53 +133,6 @@ export function softwareApplication(lang: Lang, withOffers = false): Node {
           'Connectors to major CRMs',
         ];
 
-  node.offers = [
-    {
-      '@type': 'Offer',
-      '@id': `${SITE}/#offer-team-monthly`,
-      name: lang === 'fr' ? 'Team · mensuel' : 'Team · monthly',
-      price: '49',
-      priceCurrency: currency,
-      url: home,
-      availability: 'https://schema.org/InStock',
-      eligibleQuantity: seats,
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: '49',
-        priceCurrency: currency,
-        referenceQuantity: {
-          '@type': 'QuantitativeValue',
-          value: 1,
-          unitCode: 'MON',
-        },
-        unitText: lang === 'fr' ? 'par commercial et par mois' : 'per rep per month',
-      },
-    },
-    {
-      '@type': 'Offer',
-      '@id': `${SITE}/#offer-team-annual`,
-      name: lang === 'fr' ? 'Team · annuel' : 'Team · yearly',
-      price: '42',
-      priceCurrency: currency,
-      url: home,
-      availability: 'https://schema.org/InStock',
-      eligibleQuantity: seats,
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: '42',
-        priceCurrency: currency,
-        referenceQuantity: {
-          '@type': 'QuantitativeValue',
-          value: 1,
-          unitCode: 'MON',
-        },
-        unitText:
-          lang === 'fr'
-            ? 'par commercial et par mois, facturé annuellement'
-            : 'per rep per month, billed annually',
-      },
-    },
-  ];
 
   return node;
 }
