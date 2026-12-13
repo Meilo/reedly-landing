@@ -165,7 +165,8 @@ The inline script reads its UI strings from a `<script type="application/json" i
 
 Required env (`.env`):
 
-- `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` — contact form and booking emails.
+- `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` — the internal "demo booked" email. It is best-effort: if it fails the booking still succeeds, and `reportAlert` (`src/lib/alert.ts`) writes a `booking_internal_email_failed` error line to the runtime logs.
+- `SENTRY_DSN` (optional) — when set, that alert is also sent to Sentry.
 - `PUBLIC_POSTHOG_KEY`, `PUBLIC_POSTHOG_HOST`, `PUBLIC_POSTHOG_DEFAULTS` — analytics (the `PUBLIC_` prefix exposes them to the client).
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `GOOGLE_CALENDAR_ID` (default `primary`) — native demo booking. Generate the refresh token once with `node scripts/google-oauth.mjs`.
 
