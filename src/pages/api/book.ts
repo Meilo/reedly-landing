@@ -1,7 +1,8 @@
 /**
  * POST /api/book
  * Validates a slot, re-checks FreeBusy, then creates a Google Calendar event
- * with a Meet link and invites the visitor. Sends a best-effort internal email.
+ * with a Meet link and invites the visitor. Sends a best-effort internal email;
+ * if that email fails the booking still succeeds and an alert is raised.
  */
 import type { APIRoute } from 'astro';
 import { DateTime } from 'luxon';
@@ -9,6 +10,8 @@ import { Resend } from 'resend';
 import { BOOKING_CONFIG, getCalendarId } from '@/lib/booking/config';
 import { isSlotBookable } from '@/lib/booking/validate';
 import { getBusy, createEvent, isGoogleConfigured } from '@/lib/booking/google';
+import { buildTeamEmail, sendTeamNotification, type SendEmail } from '@/lib/booking/notify';
+import { reportAlert } from '@/lib/alert';
 
 export const prerender = false;
 
@@ -31,30 +34,30 @@ function json(status: number, body: unknown): Response {
 }
 
 async function notifyTeam(p: BookPayload, startIso: string, meetLink: string): Promise<void> {
-  const apiKey = import.meta.env.RESEND_API_KEY;
-  if (!apiKey) return;
-  const to = import.meta.env.CONTACT_TO_EMAIL ?? 'contact@reedly.ai';
-  const from = import.meta.env.CONTACT_FROM_EMAIL ?? 'noreply@reedly.ai';
-  const when = DateTime.fromISO(startIso, { setZone: true })
-    .setZone(BOOKING_CONFIG.timezone)
-    .toFormat("cccc d LLLL yyyy 'à' HH'h'mm", { locale: 'fr' });
   try {
-    await new Resend(apiKey).emails.send({
-      from: `Reedly Booking <${from}>`,
-      to: [to],
-      reply_to: p.email,
-      subject: `[Reedly] Démo réservée, ${p.name}`,
-      html: `<div style="font-family:sans-serif">
-        <h2 style="color:#16a34a">Nouveau créneau réservé</h2>
-        <p><b>${p.name}</b> (${p.email})</p>
-        <p>Quand : ${when} (heure de Paris)</p>
-        <p>Poste : ${p.role ?? ''} · Équipe : ${p.team_size ?? ''} · Secteur : ${p.sector ?? ''}</p>
-        ${p.note ? `<p>Note : ${p.note}</p>` : ''}
-        <p>Meet : <a href="${meetLink}">${meetLink}</a></p>
-      </div>`,
+    const apiKey = import.meta.env.RESEND_API_KEY;
+    const to = import.meta.env.CONTACT_TO_EMAIL ?? 'contact@reedly.ai';
+    const from = import.meta.env.CONTACT_FROM_EMAIL ?? 'noreply@reedly.ai';
+    const when = DateTime.fromISO(startIso, { setZone: true })
+      .setZone(BOOKING_CONFIG.timezone)
+      .toFormat("cccc d LLLL yyyy 'à' HH'h'mm", { locale: 'fr' });
+    const email = buildTeamEmail(
+      { name: p.name, email: p.email, when, meetLink, role: p.role, teamSize: p.team_size, sector: p.sector, note: p.note },
+      from,
+      to,
+    );
+    const send: SendEmail | null = apiKey ? (message) => new Resend(apiKey).emails.send(message) : null;
+    const result = await sendTeamNotification(email, send);
+    if (result.ok) return;
+    // The slot start is enough to find the booking in the calendar; no visitor data is logged.
+    await reportAlert('booking_internal_email_failed', {
+      reason: result.reason,
+      errorName: result.errorName,
+      errorMessage: result.errorMessage,
+      slotStart: startIso,
     });
   } catch (err) {
-    console.error('[book] internal notification failed (non-fatal):', err);
+    console.error('[book] internal notification failed (non-fatal):', err instanceof Error ? err.name : 'unknown');
   }
 }
 
