@@ -1,6 +1,6 @@
 # Reedly
 
-> Reedly is the field intelligence platform for outside sales. Reps who cover a portfolio of outlets or accounts run their meeting; the mobile app (iOS & Android) transcribes the conversation with 95%+ accuracy, then automatically generates a report in 11 sections: executive summary, client profile, expressed needs, objections, commitments, next steps, opportunities, risks and recommendations, in under 2 minutes. The voice is neither recorded nor stored: only the transcript is used to generate the report. Every report lands in the Manager Hub, the web interface where sales leadership reads what the field is actually saying, account by account.
+> Reedly is the field intelligence platform for outside sales. Reps who cover a portfolio of outlets or accounts run their meeting; the mobile app (iOS & Android) transcribes the conversation with 95%+ accuracy, then automatically generates a report in 11 sections: executive summary, client profile, expressed needs, objections, commitments, next steps, opportunities, risks and recommendations, in under 2 minutes. The recording is stored while the report is being created, then deleted from our servers. Every report lands in the Manager Hub, the web interface where sales leadership reads what the field is actually saying, account by account.
 
 ## Pages
 
@@ -27,7 +27,7 @@
 - Transcription during the meeting, or dictated right after, works offline (transcription and report generate as soon as the network is back)
 - 95%+ transcription accuracy, holds up in noisy environments: a busy front desk, a counter, a showroom
 - Structured report in 11 sections, generated in under 2 minutes
-- The voice is never recorded or stored: only the transcript is used
+- Recordings are not kept permanently: the recording is stored while the report is being created, then deleted (kept for 7 days if the report could not be created). The transcript is kept for 30 days to check quality, then deleted
 - Speaker identification
 - Auto-enriched client records
 - Territory and region syntheses over any period

@@ -89,11 +89,11 @@ Treat it as evidence, not as the current strategy.
 
 **Non-negotiable product constraint, privacy by design:**
 
-The voice is neither recorded nor stored. Only the transcript is used to generate
-the report, and only the structured report remains in the customer's Reedly
-space. Never write copy framed as "audio is recorded then deleted"; that was the
-old positioning and was removed site-wide. Note that the stale positioning doc
-still contains the old framing ("Audio supprimé après rapport"); it is wrong.
+The recording is stored while the report is being created, then deleted from our
+servers. If the report could not be created, it is kept for 7 days. The transcript
+is kept for 30 days to check quality, then deleted. Never write that the voice is
+"neither recorded nor stored": the site used to say so, and it contradicted the
+privacy policy, which is the reference for any wording on this subject.
 
 **Compliance commitments already published on the site:** data hosted in the EU,
 DPA on request, subprocessor list published, encryption at rest and in transit,
@@ -157,8 +157,9 @@ Neither language is a translation afterthought.
    capture.
 3. **The field is the source of truth for management.** The Hub exists so a
    director can read what is actually happening without asking for it.
-4. **Privacy is a product feature, stated plainly.** No voice stored, EU hosting,
-   consent in the flow. It is said in the open, not buried in legal pages.
+4. **Privacy is a product feature, stated plainly.** No recording kept
+   permanently, EU hosting, consent in the flow. It is said in the open, not
+   buried in legal pages.
 5. **Claim only what is built.** No fabricated proof, no borrowed credibility, no
    number without a source.
 
