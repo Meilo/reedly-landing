@@ -38,6 +38,7 @@
 
     { "source": "/confidentialite", "destination": "/fr/confidentialite", "permanent": true },
     { "source": "/privacy-policy", "destination": "/en/privacy-policy", "permanent": true },
+    { "source": "/privacy", "destination": "/en/privacy-policy", "permanent": true },
     { "source": "/cgu", "destination": "/fr/cgu", "permanent": true },
     { "source": "/terms-of-service", "destination": "/en/terms-of-service", "permanent": true },
     { "source": "/mentions-legales", "destination": "/fr/mentions-legales", "permanent": true },

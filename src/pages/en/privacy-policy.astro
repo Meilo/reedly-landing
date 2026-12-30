@@ -19,10 +19,12 @@ const sections = [
     paragraphs: [
       '<b>Account information</b>: when you create an account, we collect your email address, username, and optionally your first and last name.',
       '<b>Profile data</b>: any information you choose to add to your profile, including your name and avatar.',
-      '<b>Audio recordings</b>: when you use the recording feature, audio is temporarily processed to generate transcripts and structured reports. Audio files are sent to Mistral for transcription.',
-      '<b>Generated content</b>: reports and syntheses created from your recordings are stored in your account.',
-      '<b>Usage data</b>: we collect anonymous usage data (screens visited, features used) to improve the App via PostHog.',
-      '<b>Device information</b>: device type, operating system version, and app version.',
+      '<b>Audio recordings</b>: when you record a meeting, the audio is stored temporarily on our servers and sent to Mistral AI, which transcribes it. If Mistral AI is down, it may be sent to OpenAI. Your voice messages to Max are transcribed the same way.',
+      "<b>Transcripts and generated content</b>: your meeting transcripts, reports, syntheses, actions, notes and conversations with Max are processed by the same AI services, along with your name and your company's name. If your account belongs to a company, its administrators can view your reports and syntheses.",
+      '<b>Client information</b>: the companies, contacts and meetings that you or your company add, and what the AI picks up in your meetings.',
+      '<b>Usage data</b>: if you agree, we collect the screens visited and features used, via PostHog, to improve the App. This data is linked to your account.',
+      '<b>Technical errors</b>: when processing fails on our servers, we record the error via PostHog, with your account identifier and the meeting identifier.',
+      '<b>Device information</b>: device type, operating system version, and app version for compatibility and debugging.',
     ],
   },
   {
@@ -30,9 +32,8 @@ const sections = [
     title: 'Information we do not collect',
     list: [
       'We do not collect precise location data.',
-      'We do not access your contacts, calendar, or other personal data.',
+      'The App does not access the contacts or calendar on your phone.',
       'We do not sell your personal information to third parties.',
-      'We do not keep raw audio files after transcription.',
     ],
   },
   {
@@ -44,7 +45,9 @@ const sections = [
       'Authenticate your account',
       'Transcribe your meeting recordings using AI',
       'Generate structured reports and syntheses',
-      'Send you important notifications (e.g. security alerts)',
+      'Answer your questions to Max',
+      'Check the quality of reports',
+      'Send you notifications (e.g., report ready)',
       'Improve the App based on how it is used',
       'Fix bugs and ensure stability',
     ],
@@ -52,14 +55,23 @@ const sections = [
   {
     id: 'sous-traitants',
     title: 'Third-party services',
-    paragraphs: ['Our App relies on the following sub-processors:'],
+    paragraphs: ['Reedly uses the following third-party services:'],
     links: [
-      { name: 'Supabase', purpose: 'Authentication and database', url: 'https://supabase.com/privacy' },
-      { name: 'Mistral', purpose: 'Audio transcription and report generation', url: 'https://mistral.ai/fr/terms#privacy' },
-      { name: 'PostHog', purpose: 'Analytics', url: 'https://posthog.com/privacy' },
-      { name: 'Stripe', purpose: 'Payments', url: 'https://stripe.com/privacy' },
-      { name: 'Sentry', purpose: 'Error tracking', url: 'https://sentry.io/privacy' },
-      { name: 'Expo', purpose: 'Builds and updates', url: 'https://expo.dev/privacy' },
+      { name: 'Mistral AI', purpose: 'Transcription, reports, syntheses and Max', url: 'https://legal.mistral.ai/terms/privacy-policy' },
+      { name: 'OpenAI', purpose: 'Backup, if Mistral AI is down', url: 'https://openai.com/policies/privacy-policy' },
+      { name: 'Supabase', purpose: 'Authentication, database and temporary audio storage', url: 'https://supabase.com/privacy' },
+      { name: 'Railway', purpose: 'Meeting processing servers', url: 'https://railway.com/legal/privacy' },
+      { name: 'Vercel', purpose: 'Web workspace hosting', url: 'https://vercel.com/legal/privacy-policy' },
+      { name: 'Tavily', purpose: "Max's web searches", url: 'https://tavily.com/privacy' },
+      { name: 'Google', purpose: 'Sign-in, Android notifications and place search', url: 'https://policies.google.com/privacy' },
+      { name: 'Apple', purpose: 'Sign-in and iPhone notifications', url: 'https://apple.com/legal/privacy' },
+      { name: 'Expo', purpose: 'Notification delivery and updates', url: 'https://expo.dev/privacy' },
+      { name: 'PostHog', purpose: 'Analytics and technical errors', url: 'https://posthog.com/privacy' },
+      { name: 'Resend', purpose: 'Email delivery', url: 'https://resend.com/legal/privacy-policy' },
+      { name: 'Stripe', purpose: 'Subscription payments, outside the App', url: 'https://stripe.com/privacy' },
+    ],
+    after: [
+      'If your company connects Reedly to other tools (CRM, calendar), the necessary data is also shared with them.',
     ],
     note: 'A Data Processing Agreement (DPA) is available on request at support@reedly.ai.',
   },
@@ -69,7 +81,7 @@ const sections = [
     paragraphs: [
       'Your data is stored on secure servers provided by Supabase, hosted on AWS within the European Union.',
       'All data is encrypted in transit (TLS/SSL) and at rest.',
-      'Audio recordings are processed in real time and are not permanently stored on our servers.',
+      'Audio recordings are stored temporarily, while the report is being created. How long we keep them is detailed below.',
       'We apply security measures in line with industry standards.',
     ],
   },
@@ -90,9 +102,10 @@ const sections = [
     id: 'conservation',
     title: 'Data retention',
     paragraphs: [
-      'Account data is kept for as long as your account is active.',
-      'If you delete your account, your data is permanently deleted within 30 days.',
-      'Anonymous analytics data may be kept indefinitely in aggregated form.',
+      'Account data, reports and syntheses are retained as long as your account is active.',
+      'The audio recording is deleted from our servers once the report is created. If the report could not be created, the recording is kept for 7 days so you can restart processing, then deleted. If processing stops without completing, the recording may remain longer: write to us at support@reedly.ai to have it deleted.',
+      'The transcript is kept for 30 days to check report quality, then deleted.',
+      'If you delete your account, your data is permanently removed within 30 days. Analytics and errors already sent to PostHog are deleted on request at support@reedly.ai.',
     ],
   },
   {
@@ -128,13 +141,13 @@ const breadcrumb = [
   lang="en"
   hreflang={{ fr: '/fr/confidentialite', en: '/en/privacy-policy' }}
   breadcrumb={breadcrumb}
-  dateModified="2026-02-18"
+  dateModified="2026-12-30"
 >
   <Nav altHref="/fr/confidentialite" />
   <main>
     <LegalPage
       title="Privacy Policy"
-      lastUpdated="Last updated: 18 February 2026"
+      lastUpdated="Last updated: 30 December 2026"
       sections={sections}
       lang="en"
     />

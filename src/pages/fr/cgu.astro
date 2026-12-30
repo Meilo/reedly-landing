@@ -49,7 +49,7 @@ const sections = [
     title: 'Propriété intellectuelle',
     paragraphs: [
       "L'Application et son contenu original (hors contenu généré par les utilisateurs), ses fonctionnalités et ses fonctions sont la propriété de Reedly et sont protégés par les lois internationales sur le droit d'auteur, les marques et autres droits de propriété intellectuelle.",
-      "Les modèles d'IA utilisés pour la transcription et la génération de rapports sont fournis par des services tiers (Mistral) et sont soumis à leurs conditions d'utilisation respectives.",
+      "Les modèles d'IA utilisés pour la transcription et la génération de rapports sont fournis par des services tiers (Mistral AI, et OpenAI si Mistral AI est en panne) et sont soumis à leurs conditions d'utilisation respectives.",
     ],
   },
   {
@@ -72,9 +72,9 @@ const sections = [
     id: 'abonnements',
     title: 'Abonnements et paiements',
     paragraphs: [
-      "Certaines fonctionnalités de l'Application peuvent nécessiter un abonnement payant. Les abonnements sont gérés via l'App Store (iOS) ou le Google Play Store (Android).",
-      "Les prix sont affichés dans l'Application avant l'achat. Les abonnements se renouvellent automatiquement sauf annulation au moins 24 heures avant la fin de la période en cours.",
-      'Les remboursements sont gérés selon les politiques des stores respectifs.',
+      "Certaines fonctionnalités de l'Application peuvent nécessiter un abonnement payant. Aucun achat ne se fait dans l'Application : l'abonnement est souscrit et géré en dehors de celle-ci, et le paiement est traité par Stripe.",
+      "Les abonnements se renouvellent automatiquement jusqu'à leur résiliation.",
+      'Pour toute question sur la facturation ou un remboursement, contactez-nous à support@reedly.ai.',
     ],
   },
   {
@@ -136,13 +136,13 @@ const breadcrumb = [
   lang="fr"
   hreflang={{ fr: '/fr/cgu', en: '/en/terms-of-service' }}
   breadcrumb={breadcrumb}
-  dateModified="2026-02-18"
+  dateModified="2026-12-30"
 >
   <Nav altHref="/en/terms-of-service" />
   <main>
     <LegalPage
       title="Conditions générales d'utilisation"
-      lastUpdated="Dernière mise à jour : 18 février 2026"
+      lastUpdated="Dernière mise à jour : 30 décembre 2026"
       sections={sections}
       lang="fr"
     />

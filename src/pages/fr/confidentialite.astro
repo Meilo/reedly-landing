@@ -17,11 +17,13 @@ const sections = [
     id: 'informations-collectees',
     title: 'Informations collectées',
     paragraphs: [
-      "<b>Informations de compte</b> : lors de la création de votre compte, nous collectons votre adresse email, votre pseudonyme, et éventuellement vos nom et prénom.",
+      "<b>Informations de compte</b> : lors de la création de votre compte, nous collectons votre adresse email, votre nom d'utilisateur, et éventuellement vos nom et prénom.",
       "<b>Données de profil</b> : toute information que vous ajoutez à votre profil, y compris votre nom et votre avatar.",
-      "<b>Enregistrements audio</b> : lorsque vous utilisez la fonction d'enregistrement, l'audio est temporairement traité pour générer des transcriptions et des rapports structurés. Les fichiers audio sont envoyés à Mistral pour la transcription.",
-      "<b>Contenu généré</b> : les rapports et synthèses créés à partir de vos enregistrements sont stockés dans votre compte.",
-      "<b>Données d'utilisation</b> : nous collectons des données d'utilisation anonymes (écrans visités, fonctionnalités utilisées) pour améliorer l'Application via PostHog.",
+      "<b>Enregistrements audio</b> : lorsque vous enregistrez une réunion, l'audio est stocké temporairement sur nos serveurs et envoyé à Mistral AI, qui le transcrit. Si Mistral AI est en panne, il peut être envoyé à OpenAI. Vos messages vocaux à Max sont transcrits de la même façon.",
+      "<b>Transcriptions et contenu généré</b> : la transcription de vos réunions, vos comptes rendus, vos synthèses, vos actions, vos notes et vos échanges avec Max sont traités par les mêmes services d'IA, avec votre nom et celui de votre entreprise. Si votre compte est rattaché à une entreprise, ses administrateurs peuvent consulter vos comptes rendus et vos synthèses.",
+      "<b>Informations sur vos clients</b> : les entreprises, contacts et rendez-vous que vous ou votre entreprise ajoutez, et ce que l'IA relève dans vos réunions.",
+      "<b>Données d'utilisation</b> : si vous l'acceptez, nous collectons les écrans visités et les fonctionnalités utilisées, via PostHog, pour améliorer l'Application. Ces données sont liées à votre compte.",
+      "<b>Erreurs techniques</b> : lorsqu'un traitement échoue sur nos serveurs, nous enregistrons l'erreur via PostHog, avec l'identifiant de votre compte et celui de la réunion.",
       "<b>Informations sur l'appareil</b> : type d'appareil, version du système d'exploitation et version de l'application.",
     ],
   },
@@ -30,9 +32,8 @@ const sections = [
     title: 'Informations que nous ne collectons pas',
     list: [
       'Nous ne collectons pas de données de localisation précise.',
-      "Nous n'accédons pas à vos contacts, calendrier ou autres données personnelles.",
+      "L'Application n'accède ni aux contacts ni au calendrier de votre téléphone.",
       'Nous ne vendons pas vos informations personnelles à des tiers.',
-      'Nous ne conservons pas les fichiers audio bruts après la transcription.',
     ],
   },
   {
@@ -44,7 +45,9 @@ const sections = [
       'Authentifier votre compte',
       "Transcrire vos enregistrements de réunions via l'IA",
       'Générer des rapports structurés et des synthèses',
-      'Vous envoyer des notifications importantes (ex. alertes de sécurité)',
+      'Répondre à vos questions à Max',
+      'Contrôler la qualité des comptes rendus',
+      'Vous envoyer des notifications (ex. compte rendu prêt)',
       "Améliorer l'Application en fonction des usages",
       'Corriger les bugs et assurer la stabilité',
     ],
@@ -52,14 +55,23 @@ const sections = [
   {
     id: 'sous-traitants',
     title: 'Services tiers',
-    paragraphs: ['Notre Application utilise les sous-traitants suivants :'],
+    paragraphs: ['Reedly utilise les services tiers suivants :'],
     links: [
-      { name: 'Supabase', purpose: 'Authentification et base de données', url: 'https://supabase.com/privacy' },
-      { name: 'Mistral', purpose: 'Transcription audio et génération de rapports', url: 'https://mistral.ai/fr/terms#privacy' },
-      { name: 'PostHog', purpose: 'Analytique', url: 'https://posthog.com/privacy' },
-      { name: 'Stripe', purpose: 'Paiements', url: 'https://stripe.com/privacy' },
-      { name: 'Sentry', purpose: 'Suivi des erreurs', url: 'https://sentry.io/privacy' },
-      { name: 'Expo', purpose: 'Build et mises à jour', url: 'https://expo.dev/privacy' },
+      { name: 'Mistral AI', purpose: 'Transcription, comptes rendus, synthèses et Max', url: 'https://legal.mistral.ai/terms/privacy-policy' },
+      { name: 'OpenAI', purpose: 'Secours, si Mistral AI est en panne', url: 'https://openai.com/policies/privacy-policy' },
+      { name: 'Supabase', purpose: "Authentification, base de données et stockage temporaire de l'audio", url: 'https://supabase.com/privacy' },
+      { name: 'Railway', purpose: 'Serveurs de traitement des réunions', url: 'https://railway.com/legal/privacy' },
+      { name: 'Vercel', purpose: "Hébergement de l'espace web", url: 'https://vercel.com/legal/privacy-policy' },
+      { name: 'Tavily', purpose: 'Recherches web de Max', url: 'https://tavily.com/privacy' },
+      { name: 'Google', purpose: 'Connexion, notifications sur Android et recherche de lieux', url: 'https://policies.google.com/privacy' },
+      { name: 'Apple', purpose: 'Connexion et notifications sur iPhone', url: 'https://apple.com/legal/privacy' },
+      { name: 'Expo', purpose: 'Envoi des notifications et mises à jour', url: 'https://expo.dev/privacy' },
+      { name: 'PostHog', purpose: 'Statistiques et erreurs techniques', url: 'https://posthog.com/privacy' },
+      { name: 'Resend', purpose: 'Envoi des emails', url: 'https://resend.com/legal/privacy-policy' },
+      { name: 'Stripe', purpose: "Paiement des abonnements, en dehors de l'Application", url: 'https://stripe.com/privacy' },
+    ],
+    after: [
+      "Si votre entreprise relie Reedly à d'autres outils (CRM, agenda), les données nécessaires leur sont aussi transmises.",
     ],
     note: 'Un accord de traitement des données (DPA) est disponible sur demande à support@reedly.ai.',
   },
@@ -69,7 +81,7 @@ const sections = [
     paragraphs: [
       'Vos données sont stockées sur des serveurs sécurisés fournis par Supabase, hébergés sur AWS dans l\'Union européenne.',
       'Toutes les données sont chiffrées en transit (TLS/SSL) et au repos.',
-      'Les enregistrements audio sont traités en temps réel et ne sont pas stockés de manière permanente sur nos serveurs.',
+      'Les enregistrements audio sont stockés temporairement, le temps de créer le compte rendu. Leur durée de conservation est précisée plus bas.',
       "Nous mettons en œuvre des mesures de sécurité conformes aux standards de l'industrie.",
     ],
   },
@@ -90,9 +102,10 @@ const sections = [
     id: 'conservation',
     title: 'Conservation des données',
     paragraphs: [
-      'Les données de compte sont conservées tant que votre compte est actif.',
-      'Si vous supprimez votre compte, vos données sont définitivement supprimées sous 30 jours.',
-      'Les données analytiques anonymes peuvent être conservées indéfiniment sous forme agrégée.',
+      'Les données de compte, vos comptes rendus et vos synthèses sont conservés tant que votre compte est actif.',
+      "L'enregistrement audio est effacé de nos serveurs une fois le compte rendu créé. Si le compte rendu n'a pas pu être créé, l'enregistrement est conservé 7 jours pour que vous puissiez relancer le traitement, puis effacé. Si un traitement s'interrompt sans aboutir, l'enregistrement peut rester plus longtemps : écrivez-nous à support@reedly.ai pour le faire effacer.",
+      'La transcription est conservée 30 jours pour contrôler la qualité des comptes rendus, puis effacée.',
+      'Si vous supprimez votre compte, vos données sont définitivement supprimées sous 30 jours. Les statistiques et erreurs déjà envoyées à PostHog sont supprimées sur demande à support@reedly.ai.',
     ],
   },
   {
@@ -130,13 +143,13 @@ const breadcrumb = [
   lang="fr"
   hreflang={{ fr: '/fr/confidentialite', en: '/en/privacy-policy' }}
   breadcrumb={breadcrumb}
-  dateModified="2026-02-18"
+  dateModified="2026-12-30"
 >
   <Nav altHref="/en/privacy-policy" />
   <main>
     <LegalPage
       title="Politique de confidentialité"
-      lastUpdated="Dernière mise à jour : 18 février 2026"
+      lastUpdated="Dernière mise à jour : 30 décembre 2026"
       sections={sections}
       lang="fr"
     />

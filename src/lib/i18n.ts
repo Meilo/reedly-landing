@@ -194,7 +194,7 @@ const fr: Dict = {
     "Moins de 2 minutes après une visite d'une heure. Votre commercial repart du rendez-vous avec un compte rendu déjà structuré en 11 sections, avant même de reprendre la route vers le client suivant.",
   'faq.q4': 'Les données audio sont-elles conservées ?',
   'faq.a4':
-    "Non, jamais. La voix n'est ni enregistrée ni conservée : elle sert uniquement à produire la retranscription, à partir de laquelle le compte rendu est généré. Seul le rapport structuré reste dans votre espace Reedly. C'est un principe non négociable : privacy by design.",
+    "Non, pas durablement. L'enregistrement est stocké le temps de créer le compte rendu, puis effacé de nos serveurs. Si le compte rendu n'a pas pu être créé, il est conservé 7 jours. La transcription est conservée 30 jours pour contrôler la qualité, puis effacée. Le détail est dans notre Politique de confidentialité.",
   'faq.q5': "Qu'est-ce que le Hub et qui l'utilise ?",
   'faq.a5':
     "Le Hub est l'interface web réservée aux managers et aux directions commerciales. Il réunit tous les comptes rendus de vos commerciaux, les synthèses par territoire ou par région, et l'activité de chaque membre de l'équipe. Les commerciaux n'utilisent que l'app mobile ; le Hub est votre poste de pilotage. Il est inclus dans le plan Équipe.",
@@ -432,7 +432,7 @@ const en: Dict = {
     'Under 2 minutes after a one-hour visit. Your rep leaves the meeting with a report already structured into 11 sections, before even driving to the next client.',
   'faq.q4': 'Is audio data retained?',
   'faq.a4':
-    "No, never. The voice is neither recorded nor stored: it only serves to produce the transcript, from which the report is generated. Only the structured report stays in your Reedly space. This is a non-negotiable principle: privacy by design.",
+    "No, not permanently. The recording is stored while the report is being created, then deleted from our servers. If the report could not be created, it is kept for 7 days. The transcript is kept for 30 days to check quality, then deleted. See our Privacy Policy for details.",
   'faq.q5': 'What is the Hub and who uses it?',
   'faq.a5':
     "The Hub is the web interface reserved for managers and sales leadership. It brings together every rep's reports, syntheses by territory or region, and each team member's activity. Reps use only the mobile app; the Hub is your control center. It's included in the Team plan.",
