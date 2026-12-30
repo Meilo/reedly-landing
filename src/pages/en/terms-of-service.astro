@@ -49,7 +49,7 @@ const sections = [
     title: 'Intellectual Property',
     paragraphs: [
       'The App and its original content (excluding user-generated content), features, and functionality are owned by Reedly and are protected by international copyright, trademark, and other intellectual property laws.',
-      'The AI models used for transcription and report generation are provided by third-party services (Mistral) and are subject to their respective terms of service.',
+      'The AI models used for transcription and report generation are provided by third-party services (Mistral AI, and OpenAI if Mistral AI is down) and are subject to their respective terms of service.',
     ],
   },
   {
@@ -72,9 +72,9 @@ const sections = [
     id: 'abonnements',
     title: 'Subscriptions and Payments',
     paragraphs: [
-      'Some features of the App may require a paid subscription. Subscriptions are managed through the App Store (iOS) or Google Play Store (Android).',
-      'Prices are displayed in the App before purchase. Subscriptions automatically renew unless cancelled at least 24 hours before the end of the current period.',
-      'Refunds are handled according to the policies of the respective app stores.',
+      'Some features of the App may require a paid subscription. No purchase is made in the App: subscriptions are taken out and managed outside of it, and payment is processed by Stripe.',
+      'Subscriptions renew automatically until cancelled.',
+      'For any question about billing or a refund, contact us at support@reedly.ai.',
     ],
   },
   {
@@ -136,13 +136,13 @@ const breadcrumb = [
   lang="en"
   hreflang={{ fr: '/fr/cgu', en: '/en/terms-of-service' }}
   breadcrumb={breadcrumb}
-  dateModified="2026-02-18"
+  dateModified="2026-12-30"
 >
   <Nav altHref="/fr/cgu" />
   <main>
     <LegalPage
       title="Terms of Service"
-      lastUpdated="Last updated: 18 February 2026"
+      lastUpdated="Last updated: 30 December 2026"
       sections={sections}
       lang="en"
     />
